@@ -1,0 +1,28 @@
+# Render Blueprint — UMAZUN STATE TRANSPORT SERVICES API
+services:
+  - type: web
+    name: umazun-transport-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true          # Render makes a long random secret for you
+      - key: DATABASE_URL            # Prisma Console > Connect to your database > POOLED string (pooled.db.prisma.io)
+        sync: false
+      - key: DIRECT_URL              # Prisma Console > DIRECT string (db.prisma.io)  (optional)
+        sync: false
+      - key: ADMIN_USERNAME          # first General Manager: username
+        sync: false
+      - key: ADMIN_PASSWORD          # first General Manager: password (at least 12 characters)
+        sync: false
+      - key: FRONTEND_ORIGIN         # your Whogohost website address, e.g. https://transport.umazun.com.ng
+        sync: false
+      - key: STATE_CODE              # goes in every registration number, e.g. UMZ/KKN/2026/000001
+        value: UMZ
